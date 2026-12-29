@@ -103,7 +103,10 @@ void SetUp()
         }
     }
     if (UClass *Remover = LoadClass<UFGRecipe>(nullptr, TEXT("/Game/FactoryGame/Buildable/-Shared/Customization/Skins/Recipe_SkinRemover.Recipe_SkinRemover_C")))
+    {
+        Remover->AddToRoot();
         Recipes.Add(Remover);
+    }
     GetMutableDefault<UCladdingSchematic>()->Fill(Recipes);
     // By name, so that this runs without Hyperstorage too.
     for (const TCHAR *Name : {TEXT("/Script/Hyperstorage.HyperstorageContainer"), TEXT("/Script/Hyperstorage.HyperstorageTank")})

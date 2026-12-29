@@ -46,6 +46,10 @@ struct FCladdingSelfTest
     {
         Remover = LoadClass<UFGFactoryCustomizationDescriptor_Skin>(nullptr, TEXT("/Game/FactoryGame/Buildable/-Shared/Customization/Skins/SkinDesc_Remover.SkinDesc_Remover_C"));
         Check(Cladding::Wearers.Num() == 16, FString::Printf(TEXT("%d kinds can wear it"), Cladding::Wearers.Num()));
+        // One that is not is gone after a map change, and SML then crashes on it while loading a save.
+        for (UFGUnlock *Unlock : UFGSchematic::GetUnlocks(UCladdingSchematic::StaticClass()))
+            for (const TSubclassOf<UFGRecipe> &Recipe : CastChecked<UFGUnlockRecipe>(Unlock)->GetRecipesToUnlock())
+                Check(Recipe && Recipe->IsRooted(), GetNameSafe(Recipe) + TEXT(" stays loaded"));
         for (const TCHAR *Finish : Cladding::Finishes)
         {
             UClass *Recipe = Cladding::Class(TEXT("Recipe"), Finish);
