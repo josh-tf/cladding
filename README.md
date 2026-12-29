@@ -41,7 +41,12 @@ Each finish is a pair. The main look goes on the panels, and the second on the f
 ## What it works on
 
 - The game's machines, generators, containers, power poles, splitters, foundations, walls and most other buildings.
-- [Hyperstorage](https://github.com/josh-tf/hyperstorage)'s containers and tanks, if you have that mod. You don't need it.
+- The game's conveyor belts, lifts and pipes, in every tier.
+- My other mods, if you have them. You don't need any of them:
+  - [Hyperbelt](https://github.com/josh-tf/hyperbelt): belts and lifts.
+  - [Hyperpipes](https://github.com/josh-tf/hyperpipes): pipes.
+  - [Hyperstorage](https://github.com/josh-tf/hyperstorage): containers and tanks.
+  - [Hypermachines](https://github.com/josh-tf/hypermachines): Awesome Sinks.
 
 These keep the game's look:
 
