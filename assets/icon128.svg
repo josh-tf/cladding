@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="#f5f6f8">
+  <!-- Cladding's symbol in the mod list: a block clad in planks on one side and brick on the other. Rendered to Cladding/Resources/Icon128.png:
+       magick -background none -density 384 assets/icon128.svg -resize 128x128 Cladding/Resources/Icon128.png -->
+  <path d="M64 6 114 31 64 56 14 31Z"/>
+  <path d="M10 38 23 44.500V103.500L10 97ZM28 47 41 53.500V112.500L28 106ZM46 56 59 62.500V121.500L46 115Z"/>
+  <path d="M69 62.500 93 50.500V65L69 77ZM98 48 118 38V52.500L98 62.500ZM69 82 81 76V90.500L69 96.500ZM86 73.500 118 57.500V72L86 88ZM69 101.500 93 89.500V104L69 116ZM98 87 118 77V91.500L98 101.500Z"/>
+</svg>

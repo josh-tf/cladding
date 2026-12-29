@@ -72,6 +72,11 @@ def write(look, colour, relief, rough, metal, shade):
     Image.fromarray(np.dstack([whole(metal), whole(rough), whole(shade)])).save(out / f"T_{look}_M.png")
 
 
+# What M_CladdingBaked shows of a building's own texture that is missing: no paint and full light, no relief, half rough and no metal.
+for name, plain in {"White": (255, 255, 255), "Flat": (128, 128, 255), "Matt": (0, 128, 0)}.items():
+    Image.new("RGB", (4, 4), plain).save(out / f"T_Stock_{name}.png")
+
+
 def scan(look, name, tint, contrast, turned, greyed=0):
     folder = fetch(name)
 
@@ -144,17 +149,3 @@ for finish, about in finishes.items():  # the Customizer's picture: the main loo
     main.paste(second, (0, 0), corner)
     for size in (256, 512):
         main.resize((size, size), Image.LANCZOS).save(out / f"T_Icon{finish}_{size}.png")
-quarters = Image.new("RGB", (256, 256))
-for i, finish in enumerate(("Oak", "WhiteMarble", "Brick", "Carbon")):
-    quarters.paste(Image.open(out / f"T_Icon{finish}_256.png").resize((128, 128), Image.LANCZOS), (i % 2 * 128, i // 2 * 128))
-quarters.resize((128, 128), Image.LANCZOS).save(root / "Cladding/Resources/Icon128.png")
-
-used = {about[which][0] for about in finishes.values() for which in ("main", "second")}
-for look in used:
-    for kind in ("BC", "N", "M"):
-        picture = np.asarray(Image.open(out / f"T_{look}_{kind}.png"), float)  # a seam is a jump at the edge bigger than any inside
-        inside = max(np.abs(np.diff(picture, axis=a)).mean(axis=(1 - a, 2)).max() for a in (0, 1))
-        edge = max(np.abs(picture[0] - picture[-1]).mean(), np.abs(picture[:, 0] - picture[:, -1]).mean())
-        if edge > inside * 1.5 + 1:
-            print(f"T_{look}_{kind} may show a seam: {edge:.1f} at the edge, {inside:.1f} inside")
-print(len(finishes), "finishes from", len(used), "looks")
