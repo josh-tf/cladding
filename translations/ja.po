@@ -1,0 +1,127 @@
+# Cladding Japanese translation.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Cladding\n"
+"Language-Team: \n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: Cladding.cpp
+msgctxt "Cladding,BlackMarble"
+msgid "Black Marble"
+msgstr "黒大理石"
+
+#: Cladding.cpp
+msgctxt "Cladding,BlackMarbleInfo"
+msgid "Polished black marble, with brushed gold on the second colour's parts."
+msgstr "磨いた黒大理石。2色目の部分はヘアライン仕上げの金。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Brick"
+msgid "Brick"
+msgstr "レンガ"
+
+#: Cladding.cpp
+msgctxt "Cladding,BrickInfo"
+msgid "Red brick, with grey concrete on the second colour's parts."
+msgstr "赤レンガ。2色目の部分は灰色のコンクリート。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Carbon"
+msgid "Carbon"
+msgstr "カーボン"
+
+#: Cladding.cpp
+msgctxt "Cladding,CarbonInfo"
+msgid "Glossy carbon weave, with flat black on the second colour's parts."
+msgstr "光沢のある綾織りカーボン。2色目の部分はつや消しの黒。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Concrete"
+msgid "Concrete"
+msgstr "コンクリート"
+
+#: Cladding.cpp
+msgctxt "Cladding,ConcreteInfo"
+msgid "Grey cast concrete, with darker concrete on the second colour's parts."
+msgstr "灰色の打ち放しコンクリート。2色目の部分はより暗い色のコンクリート。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Corrugated"
+msgid "Corrugated"
+msgstr "波板"
+
+#: Cladding.cpp
+msgctxt "Cladding,CorrugatedInfo"
+msgid "Weathered corrugated steel, with bare rust on the second colour's parts."
+msgstr "風化した鋼の波板。2色目の部分はむき出しの錆。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Oak"
+msgid "Oak"
+msgstr "オーク"
+
+#: Cladding.cpp
+msgctxt "Cladding,OakInfo"
+msgid "Pale oak boards, with smoked oak on the second colour's parts."
+msgstr "明るいオークの板張り。2色目の部分はスモークオーク。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Riveted"
+msgid "Riveted"
+msgstr "リベット打ち"
+
+#: Cladding.cpp
+msgctxt "Cladding,RivetedInfo"
+msgid "Riveted metal plates, with dark steel on the second colour's parts."
+msgstr "リベット打ちの金属板。2色目の部分は濃い色の鋼。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Schematic"
+msgid "Cladding"
+msgstr "Cladding"
+
+#: Cladding.cpp
+msgctxt "Cladding,Walnut"
+msgid "Walnut"
+msgstr "ウォールナット"
+
+#: Cladding.cpp
+msgctxt "Cladding,WalnutInfo"
+msgid "Dark walnut boards, with pale maple on the second colour's parts."
+msgstr "濃いウォールナットの板張り。2色目の部分は明るいメープル。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Weathered"
+msgid "Weathered"
+msgstr "風化"
+
+#: Cladding.cpp
+msgctxt "Cladding,WeatheredInfo"
+msgid "Chipped pale paint, with bare rust on the second colour's parts."
+msgstr "剥げた淡い色の塗装。2色目の部分はむき出しの錆。"
+
+#: Cladding.cpp
+msgctxt "Cladding,WhiteMarble"
+msgid "White Marble"
+msgstr "白大理石"
+
+#: Cladding.cpp
+msgctxt "Cladding,WhiteMarbleInfo"
+msgid "Polished white marble, with brushed gold on the second colour's parts."
+msgstr "磨いた白大理石。2色目の部分はヘアライン仕上げの金。"
+
+#: Cladding.cpp
+msgctxt "Cladding,WornOrange"
+msgid "Worn Orange"
+msgstr "剥げたオレンジ"
+
+#: Cladding.cpp
+msgctxt "Cladding,WornOrangeInfo"
+msgid "Chipped orange paint, with dark steel on the second colour's parts."
+msgstr "剥げたオレンジの塗装。2色目の部分は濃い色の鋼。"
+

@@ -1,0 +1,127 @@
+# Cladding Chinese (Traditional) translation.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Cladding\n"
+"Language-Team: \n"
+"Language: zh-Hant\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: Cladding.cpp
+msgctxt "Cladding,BlackMarble"
+msgid "Black Marble"
+msgstr "黑色大理石"
+
+#: Cladding.cpp
+msgctxt "Cladding,BlackMarbleInfo"
+msgid "Polished black marble, with brushed gold on the second colour's parts."
+msgstr "拋光黑色大理石，第二顏色部分為髮絲紋金。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Brick"
+msgid "Brick"
+msgstr "磚"
+
+#: Cladding.cpp
+msgctxt "Cladding,BrickInfo"
+msgid "Red brick, with grey concrete on the second colour's parts."
+msgstr "紅磚，第二顏色部分為灰色混凝土。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Carbon"
+msgid "Carbon"
+msgstr "碳纖維"
+
+#: Cladding.cpp
+msgctxt "Cladding,CarbonInfo"
+msgid "Glossy carbon weave, with flat black on the second colour's parts."
+msgstr "亮面碳纖維編織紋，第二顏色部分為霧面黑。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Concrete"
+msgid "Concrete"
+msgstr "混凝土"
+
+#: Cladding.cpp
+msgctxt "Cladding,ConcreteInfo"
+msgid "Grey cast concrete, with darker concrete on the second colour's parts."
+msgstr "灰色澆置混凝土，第二顏色部分為深色混凝土。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Corrugated"
+msgid "Corrugated"
+msgstr "波紋鋼"
+
+#: Cladding.cpp
+msgctxt "Cladding,CorrugatedInfo"
+msgid "Weathered corrugated steel, with bare rust on the second colour's parts."
+msgstr "風化的波紋鋼，第二顏色部分為裸露的鏽層。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Oak"
+msgid "Oak"
+msgstr "橡木"
+
+#: Cladding.cpp
+msgctxt "Cladding,OakInfo"
+msgid "Pale oak boards, with smoked oak on the second colour's parts."
+msgstr "淺色橡木板，第二顏色部分為煙燻橡木。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Riveted"
+msgid "Riveted"
+msgstr "鉚接"
+
+#: Cladding.cpp
+msgctxt "Cladding,RivetedInfo"
+msgid "Riveted metal plates, with dark steel on the second colour's parts."
+msgstr "鉚接金屬板，第二顏色部分為深色鋼材。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Schematic"
+msgid "Cladding"
+msgstr "Cladding"
+
+#: Cladding.cpp
+msgctxt "Cladding,Walnut"
+msgid "Walnut"
+msgstr "胡桃木"
+
+#: Cladding.cpp
+msgctxt "Cladding,WalnutInfo"
+msgid "Dark walnut boards, with pale maple on the second colour's parts."
+msgstr "深色胡桃木板，第二顏色部分為淺色楓木。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Weathered"
+msgid "Weathered"
+msgstr "風化"
+
+#: Cladding.cpp
+msgctxt "Cladding,WeatheredInfo"
+msgid "Chipped pale paint, with bare rust on the second colour's parts."
+msgstr "剝落的淺色油漆，第二顏色部分為裸露的鏽層。"
+
+#: Cladding.cpp
+msgctxt "Cladding,WhiteMarble"
+msgid "White Marble"
+msgstr "白色大理石"
+
+#: Cladding.cpp
+msgctxt "Cladding,WhiteMarbleInfo"
+msgid "Polished white marble, with brushed gold on the second colour's parts."
+msgstr "拋光白色大理石，第二顏色部分為髮絲紋金。"
+
+#: Cladding.cpp
+msgctxt "Cladding,WornOrange"
+msgid "Worn Orange"
+msgstr "磨損橙漆"
+
+#: Cladding.cpp
+msgctxt "Cladding,WornOrangeInfo"
+msgid "Chipped orange paint, with dark steel on the second colour's parts."
+msgstr "剝落的橙色油漆，第二顏色部分為深色鋼材。"
+

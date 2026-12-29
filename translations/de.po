@@ -1,0 +1,127 @@
+# Cladding German translation.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Cladding\n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: Cladding.cpp
+msgctxt "Cladding,BlackMarble"
+msgid "Black Marble"
+msgstr "Schwarzer Marmor"
+
+#: Cladding.cpp
+msgctxt "Cladding,BlackMarbleInfo"
+msgid "Polished black marble, with brushed gold on the second colour's parts."
+msgstr "Polierter schwarzer Marmor, Teile in der Zweitfarbe aus gebürstetem Gold."
+
+#: Cladding.cpp
+msgctxt "Cladding,Brick"
+msgid "Brick"
+msgstr "Ziegel"
+
+#: Cladding.cpp
+msgctxt "Cladding,BrickInfo"
+msgid "Red brick, with grey concrete on the second colour's parts."
+msgstr "Rote Ziegel, Teile in der Zweitfarbe aus grauem Beton."
+
+#: Cladding.cpp
+msgctxt "Cladding,Carbon"
+msgid "Carbon"
+msgstr "Carbon"
+
+#: Cladding.cpp
+msgctxt "Cladding,CarbonInfo"
+msgid "Glossy carbon weave, with flat black on the second colour's parts."
+msgstr "Glänzendes Carbongewebe, Teile in der Zweitfarbe in Mattschwarz."
+
+#: Cladding.cpp
+msgctxt "Cladding,Concrete"
+msgid "Concrete"
+msgstr "Beton"
+
+#: Cladding.cpp
+msgctxt "Cladding,ConcreteInfo"
+msgid "Grey cast concrete, with darker concrete on the second colour's parts."
+msgstr "Grauer Sichtbeton, Teile in der Zweitfarbe aus dunklerem Beton."
+
+#: Cladding.cpp
+msgctxt "Cladding,Corrugated"
+msgid "Corrugated"
+msgstr "Wellblech"
+
+#: Cladding.cpp
+msgctxt "Cladding,CorrugatedInfo"
+msgid "Weathered corrugated steel, with bare rust on the second colour's parts."
+msgstr "Verwittertes Wellblech, Teile in der Zweitfarbe komplett verrostet."
+
+#: Cladding.cpp
+msgctxt "Cladding,Oak"
+msgid "Oak"
+msgstr "Eiche"
+
+#: Cladding.cpp
+msgctxt "Cladding,OakInfo"
+msgid "Pale oak boards, with smoked oak on the second colour's parts."
+msgstr "Helle Eichenbretter, Teile in der Zweitfarbe aus Räuchereiche."
+
+#: Cladding.cpp
+msgctxt "Cladding,Riveted"
+msgid "Riveted"
+msgstr "Genietet"
+
+#: Cladding.cpp
+msgctxt "Cladding,RivetedInfo"
+msgid "Riveted metal plates, with dark steel on the second colour's parts."
+msgstr "Genietete Metallplatten, Teile in der Zweitfarbe aus dunklem Stahl."
+
+#: Cladding.cpp
+msgctxt "Cladding,Schematic"
+msgid "Cladding"
+msgstr "Cladding"
+
+#: Cladding.cpp
+msgctxt "Cladding,Walnut"
+msgid "Walnut"
+msgstr "Nussbaum"
+
+#: Cladding.cpp
+msgctxt "Cladding,WalnutInfo"
+msgid "Dark walnut boards, with pale maple on the second colour's parts."
+msgstr "Dunkle Nussbaumbretter, Teile in der Zweitfarbe aus hellem Ahorn."
+
+#: Cladding.cpp
+msgctxt "Cladding,Weathered"
+msgid "Weathered"
+msgstr "Verwittert"
+
+#: Cladding.cpp
+msgctxt "Cladding,WeatheredInfo"
+msgid "Chipped pale paint, with bare rust on the second colour's parts."
+msgstr "Abgeplatzte helle Farbe, Teile in der Zweitfarbe komplett verrostet."
+
+#: Cladding.cpp
+msgctxt "Cladding,WhiteMarble"
+msgid "White Marble"
+msgstr "Weißer Marmor"
+
+#: Cladding.cpp
+msgctxt "Cladding,WhiteMarbleInfo"
+msgid "Polished white marble, with brushed gold on the second colour's parts."
+msgstr "Polierter weißer Marmor, Teile in der Zweitfarbe aus gebürstetem Gold."
+
+#: Cladding.cpp
+msgctxt "Cladding,WornOrange"
+msgid "Worn Orange"
+msgstr "Abgenutztes Orange"
+
+#: Cladding.cpp
+msgctxt "Cladding,WornOrangeInfo"
+msgid "Chipped orange paint, with dark steel on the second colour's parts."
+msgstr "Abgeplatzte orange Farbe, Teile in der Zweitfarbe aus dunklem Stahl."
+

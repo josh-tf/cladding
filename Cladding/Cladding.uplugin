@@ -1,0 +1,25 @@
+{
+  "FileVersion": 3,
+  "Version": 0,
+  "VersionName": "0.1.0",
+  "SemVersion": "0.1.0",
+  "FriendlyName": "Cladding",
+  "Description": "Test version: paint Hyperstorage's containers and tanks in wood, stone, brick, carbon and worn metal.",
+  "CreatedBy": "josh-tf",
+  "CreatedByURL": "https://github.com/josh-tf",
+  "Category": "Cosmetic",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "IsBetaVersion": true,
+  "GameVersion": ">=520140",
+  "AcceptsAnyRemoteVersion": false,
+  "Modules": [
+    { "Name": "Cladding", "Type": "Runtime", "LoadingPhase": "PostDefault" }
+  ],
+  "LocalizationTargets": [
+    { "Name": "Cladding", "LoadingPolicy": "Always", "ConfigGenerationPolicy": "Never" }
+  ],
+  "Plugins": [
+    { "Name": "SML", "Enabled": true, "SemVersion": "^3.12.1" }
+  ]
+}

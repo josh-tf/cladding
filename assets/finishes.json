@@ -1,0 +1,13 @@
+{
+  "Oak":         {"main": ["Oak", 2.0],         "second": ["SmokedOak", 2.0]},
+  "Walnut":      {"main": ["Walnut", 2.0],      "second": ["Maple", 2.0]},
+  "Carbon":      {"main": ["Carbon", 1.6],      "second": ["FlatBlack", 2.0]},
+  "Concrete":    {"main": ["Concrete", 3.0],    "second": ["DarkConcrete", 3.0]},
+  "Brick":       {"main": ["Brick", 2.4],       "second": ["Concrete", 3.0]},
+  "WhiteMarble": {"main": ["WhiteMarble", 3.0], "second": ["Gold", 2.0]},
+  "BlackMarble": {"main": ["BlackMarble", 3.0], "second": ["Gold", 2.0]},
+  "Weathered":   {"main": ["Weathered", 3.0],   "second": ["Rust", 2.0]},
+  "WornOrange":  {"main": ["WornOrange", 3.0],  "second": ["DarkSteel", 2.0]},
+  "Riveted":     {"main": ["Riveted", 3.0],     "second": ["DarkSteel", 2.0]},
+  "Corrugated":  {"main": ["Corrugated", 2.0],  "second": ["Rust", 2.0]}
+}
