@@ -16,27 +16,29 @@ Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Wi
 
 Each finish is a pair. The main look goes on the panels, and the second on the frame and on the parts that take your second colour.
 
-| Finish | Panels | Frame |
-| --- | --- | --- |
-| **Oak** | Light oak planks | Dark smoked oak |
-| **Walnut** | Walnut planks | Pale maple |
-| **Carbon** | Carbon fibre weave | Flat black |
-| **Concrete** | Smooth concrete | Dark concrete |
-| **Brick** | Red brick | Concrete |
-| **White Marble** | Polished white marble | Brushed gold |
-| **Black Marble** | Polished black marble | Brushed gold |
-| **Weathered** | Your main colour, chipped down to rust | Your second colour, chipped down to rust |
-| **Worn Paint** | Your main colour, chipped down to steel | Your second colour, chipped down to steel |
-| **Riveted** | Riveted plates | Dark steel |
-| **Corrugated** | Weathered corrugated steel | Bare rust |
-| **Patina** | Green aged copper | Copper |
-| **Sandstone** | Pale sandstone blocks | Dark bronze |
-| **Mossy Stone** | Cobbles with moss in the gaps | Dark concrete |
-| **Leather** | Worn tan leather | Dark steel |
-| **Camo** | Green, tan and black camouflage | Flat black |
-| **Hazard** | Yellow metal plates | Black and yellow stripes |
-| **Stealth** | Dark angled facets | Flat black |
-| **Blush** | Quilted pink leather | White marble |
+Weathered and Worn Paint wear your own swatch colours, so theirs below are only examples.
+
+| Preview | Finish | Panels | Frame |
+| --- | --- | --- | --- |
+| <img src="docs/media/finish-Oak.webp" width="180" alt="A storage container in Oak"> | **Oak** | Light oak planks | Dark smoked oak |
+| <img src="docs/media/finish-Walnut.webp" width="180" alt="A storage container in Walnut"> | **Walnut** | Walnut planks | Pale maple |
+| <img src="docs/media/finish-Carbon.webp" width="180" alt="A storage container in Carbon"> | **Carbon** | Carbon fibre weave | Flat black |
+| <img src="docs/media/finish-Concrete.webp" width="180" alt="A storage container in Concrete"> | **Concrete** | Smooth concrete | Dark concrete |
+| <img src="docs/media/finish-Brick.webp" width="180" alt="A storage container in Brick"> | **Brick** | Red brick | Concrete |
+| <img src="docs/media/finish-WhiteMarble.webp" width="180" alt="A storage container in White Marble"> | **White Marble** | Polished white marble | Brushed gold |
+| <img src="docs/media/finish-BlackMarble.webp" width="180" alt="A storage container in Black Marble"> | **Black Marble** | Polished black marble | Brushed gold |
+| <img src="docs/media/finish-Weathered.webp" width="180" alt="A storage container in Weathered, with example swatch colours"> | **Weathered** | Your main colour, chipped down to rust | Your second colour, chipped down to rust |
+| <img src="docs/media/finish-WornOrange.webp" width="180" alt="A storage container in Worn Paint, with example swatch colours"> | **Worn Paint** | Your main colour, chipped down to steel | Your second colour, chipped down to steel |
+| <img src="docs/media/finish-Riveted.webp" width="180" alt="A storage container in Riveted"> | **Riveted** | Riveted plates | Dark steel |
+| <img src="docs/media/finish-Corrugated.webp" width="180" alt="A storage container in Corrugated"> | **Corrugated** | Weathered corrugated steel | Bare rust |
+| <img src="docs/media/finish-Patina.webp" width="180" alt="A storage container in Patina"> | **Patina** | Green aged copper | Copper |
+| <img src="docs/media/finish-Sandstone.webp" width="180" alt="A storage container in Sandstone"> | **Sandstone** | Pale sandstone blocks | Dark bronze |
+| <img src="docs/media/finish-MossyStone.webp" width="180" alt="A storage container in Mossy Stone"> | **Mossy Stone** | Cobbles with moss in the gaps | Dark concrete |
+| <img src="docs/media/finish-Leather.webp" width="180" alt="A storage container in Leather"> | **Leather** | Worn tan leather | Dark steel |
+| <img src="docs/media/finish-Camo.webp" width="180" alt="A storage container in Camo"> | **Camo** | Green, tan and black camouflage | Flat black |
+| <img src="docs/media/finish-Hazard.webp" width="180" alt="A storage container in Hazard"> | **Hazard** | Yellow metal plates | Black and yellow stripes |
+| <img src="docs/media/finish-Stealth.webp" width="180" alt="A storage container in Stealth"> | **Stealth** | Dark angled facets | Flat black |
+| <img src="docs/media/finish-Blush.webp" width="180" alt="A storage container in Blush"> | **Blush** | Quilted pink leather | White marble |
 
 ## What it works on
 
@@ -86,7 +88,7 @@ It needs the Satisfactory modding toolchain and makes the release zips in `dist/
 
 - `assets/finishes.json` lists the finishes. A new one also goes in `Finishes` in `Cladding.cpp`, with its name and description in `Label` there.
 - `scripts/make-textures.py` makes the textures, held to the ranges of the game's own. `scripts/make-assets.py` makes the materials and skins during a build.
-- `scripts/make-media.py` makes the banner's pictures. It needs the game's models, which are not in this repo.
+- `scripts/make-media.py` makes the pictures of the banner and of each finish. It needs the game's models, which are not in this repo.
 - `scripts/self-test.sh` builds a version for the Linux dedicated server that checks the mod in the game. Never ship that build, and never run it on a save you care about.
 
 ## Credits
