@@ -15,8 +15,8 @@ from icons import shoot  # noqa: E402
 
 finishes = json.loads((root / "assets/finishes.json").read_text())
 # picture: building, finish, degrees it is turned
-PICTURES = {"container": ("StorageContainerMk2_static", "Oak", 90), "tank": ("SM_FluidContainer_01", "BlackMarble", 0),
-            "round-tank": ("SM_IndustrialFluidContainer", "WhiteMarble", 0), "small-container": ("StorageContainerMk1_static", "Brick", 90)}
+PICTURES = {"container": ("StorageContainerMk2_static", "Oak", 90), "tank": ("SM_FluidContainer_01", "Camo", 0),
+            "round-tank": ("SM_IndustrialFluidContainer", "Blush", 0), "small-container": ("StorageContainerMk1_static", "Hazard", 90)}
 # The cells of the game's paint atlas that keep their look, as in make-assets.py: colour, metal, roughness, glow.
 CELLS = {6: ((.533, .527, .533), 1, .325, 0), 1: ((.863, .847, .815), 0, .298, 0),
          5: ((.76, .753, .753), 0, .42, 0), 2: ((.0168, .016, .0168), 0, .455, 0),
