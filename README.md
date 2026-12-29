@@ -1,14 +1,79 @@
 # Cladding
 
-Puts new materials in Satisfactory's Customizer, as skins you paint onto buildings. **Test version:** eleven finishes, on
-[Hyperstorage](https://github.com/josh-tf/hyperstorage)'s containers and tanks. Each is a pair: one look for the main colour's parts, another for the second's.
+![Cladding](docs/media/banner.png)
 
-In the build gun's Customizer, open Skins, pick one and paint a container. "Reset" there takes it off again. They are free and there from the start.
-Everyone on a server needs the mod, and so does the server.
+An unofficial [Satisfactory](https://www.satisfactorygame.com/) mod: eleven finishes in wood, stone, brick, carbon and metal for the buildings you already have. Paint them on in the game's own Customizer.
 
-- `assets/finishes.json` lists the finishes. A new one also goes in `Finishes` in `Cladding.cpp`, and its name and description in `Label` there.
-- `scripts/make-textures.py` makes the textures, held to the ranges of the game's own; `scripts/make-assets.py` makes the materials and skins during a build.
-- `scripts/build.sh` builds it (from the folder above: `flock -o /tmp/build.lock scripts/build cladding`), `scripts/self-test.sh` a build with in-game checks.
-- `translations/` holds the text in 12 more languages, machine translated. Corrections are welcome: see [translations](translations/README.md).
+Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Windows and Linux dedicated servers. In beta.
 
-The wood, stone, brick, rust and metal are photo scans from [ambientCG](https://ambientcg.com) and [Poly Haven](https://polyhaven.com), all CC0.
+## Get started
+
+1. Take out the build gun and open the **Customizer**.
+2. Open **Skins** and pick a finish. They are free and unlocked from the start.
+3. Paint a building. **Reset**, in the same place, takes the finish off again.
+
+## The finishes
+
+Each finish is a pair. The main look goes on the panels, and the second on the frame and on the parts that take your second colour.
+
+| Finish | Panels | Frame |
+| --- | --- | --- |
+| **Oak** | Light oak planks | Dark smoked oak |
+| **Walnut** | Walnut planks | Pale maple |
+| **Carbon** | Carbon fibre weave | Flat black |
+| **Concrete** | Smooth concrete | Dark concrete |
+| **Brick** | Red brick | Concrete |
+| **White Marble** | Polished white marble | Brushed gold |
+| **Black Marble** | Polished black marble | Brushed gold |
+| **Weathered** | Chipped pale paint | Bare rust |
+| **Worn Orange** | Chipped orange paint | Dark steel |
+| **Riveted** | Riveted plates | Dark steel |
+| **Corrugated** | Weathered corrugated steel | Bare rust |
+
+## What it works on
+
+- The game's machines, generators, containers, power poles, splitters, foundations, walls and most other buildings.
+- [Hyperstorage](https://github.com/josh-tf/hyperstorage)'s containers and tanks, if you have that mod. You don't need it.
+
+These keep the game's look:
+
+- Decals, glass, screens, lights and bare steel, such as rails and ladders.
+- The moving parts inside some machines.
+- Machines far away, where the game shows a flat picture instead.
+- Conveyor belts and lifts, pipes, hypertubes, railway tracks and signals, sign poles and ladders.
+
+## Good to know
+
+- A finish covers your swatch colours. Reset it and they are back.
+- Everyone on a server needs the mod, and so does the server. Use the same version everywhere.
+- Beta: the finishes are checked on a dedicated server by the mod's own tests, but playing on one with other players hasn't been tried yet.
+- Keep a backup of saves you test with, and reset your finishes before you uninstall.
+
+[Report a problem](https://github.com/josh-tf/cladding/issues)
+
+## Help translate
+
+Cladding follows your game's language: English and 12 more. They are machine translations, so corrections are welcome. See [translations](translations/README.md).
+
+## See also
+
+More of my mods, for bigger and faster factories: **[the Hyper series](https://github.com/josh-tf/hyper-series)**.
+
+## Development
+
+```sh
+bash scripts/build.sh
+```
+
+It needs the Satisfactory modding toolchain and makes the release zips in `dist/`.
+
+- `assets/finishes.json` lists the finishes. A new one also goes in `Finishes` in `Cladding.cpp`, with its name and description in `Label` there.
+- `scripts/make-textures.py` makes the textures, held to the ranges of the game's own. `scripts/make-assets.py` makes the materials and skins during a build.
+- `scripts/make-media.py` makes the banner's pictures. It needs the game's models, which are not in this repo.
+- `scripts/self-test.sh` builds a version for the Linux dedicated server that checks the mod in the game. Never ship that build, and never run it on a save you care about.
+
+## Credits
+
+The wood, stone, brick, rust and metal are photo scans from [ambientCG](https://ambientcg.com) and [Poly Haven](https://polyhaven.com), all CC0. Satisfactory and FICSIT belong to Coffee Stain.
+
+[MIT](LICENSE)
