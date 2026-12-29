@@ -1,8 +1,8 @@
 {
   "FileVersion": 3,
   "Version": 0,
-  "VersionName": "0.1.0",
-  "SemVersion": "0.1.0",
+  "VersionName": "0.3.2",
+  "SemVersion": "0.3.2",
   "FriendlyName": "Cladding",
   "Description": "Wood, stone, brick, carbon and metal finishes for your buildings, painted on in the Customizer.",
   "CreatedBy": "josh-tf",

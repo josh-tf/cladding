@@ -2,7 +2,7 @@
 
 ![Cladding](docs/media/banner.png)
 
-An unofficial [Satisfactory](https://www.satisfactorygame.com/) mod: eleven finishes in wood, stone, brick, carbon and metal for the buildings you already have. Paint them on in the game's own Customizer.
+An unofficial [Satisfactory](https://www.satisfactorygame.com/) mod: nineteen finishes, from wood, stone and metal to leather and camo, for the buildings you already have. Paint them on in the game's own Customizer.
 
 Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Windows and Linux dedicated servers. In beta.
 
@@ -25,10 +25,18 @@ Each finish is a pair. The main look goes on the panels, and the second on the f
 | **Brick** | Red brick | Concrete |
 | **White Marble** | Polished white marble | Brushed gold |
 | **Black Marble** | Polished black marble | Brushed gold |
-| **Weathered** | Chipped pale paint | Bare rust |
-| **Worn Orange** | Chipped orange paint | Dark steel |
+| **Weathered** | Your main colour, chipped down to rust | Your second colour, chipped down to rust |
+| **Worn Paint** | Your main colour, chipped down to steel | Your second colour, chipped down to steel |
 | **Riveted** | Riveted plates | Dark steel |
 | **Corrugated** | Weathered corrugated steel | Bare rust |
+| **Patina** | Green aged copper | Copper |
+| **Sandstone** | Pale sandstone blocks | Dark bronze |
+| **Mossy Stone** | Cobbles with moss in the gaps | Dark concrete |
+| **Leather** | Worn tan leather | Dark steel |
+| **Camo** | Green, tan and black camouflage | Flat black |
+| **Hazard** | Yellow metal plates | Black and yellow stripes |
+| **Stealth** | Dark angled facets | Flat black |
+| **Blush** | Quilted pink leather | White marble |
 
 ## What it works on
 
@@ -40,11 +48,15 @@ These keep the game's look:
 - Decals, glass, screens, lights and bare steel, such as rails and ladders.
 - The moving parts inside some machines.
 - Machines far away, where the game shows a flat picture instead.
-- Conveyor belts and lifts, pipes, hypertubes, railway tracks and signals, sign poles and ladders.
+- The moving surface of conveyor belts, and the lights on belts and lifts.
+- Hypertubes, railway tracks and signals, sign poles and ladders.
 
 ## Good to know
 
-- A finish covers your swatch colours. Reset it and they are back.
+- A finish covers your swatch colours, except Weathered and Worn Paint, which wear them. Reset it and they are back.
+- On foundations, walls, poles and splitters, the finish may only show once you've painted it, not while you aim.
+- Going from a FICSMAS skin to a finish, reset the building first, or parts of the old skin can stay on.
+- Building a higher tier over a belt, lift or pipe gives you a plain one: the game drops its paint, swatches included. Paint it again.
 - Everyone on a server needs the mod, and so does the server. Use the same version everywhere.
 - Beta: the finishes are checked on a dedicated server by the mod's own tests, but playing on one with other players hasn't been tried yet.
 - Keep a backup of saves you test with, and reset your finishes before you uninstall.

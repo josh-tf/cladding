@@ -21,6 +21,16 @@ msgid "Polished black marble, with brushed gold on the second colour's parts."
 msgstr "광을 낸 검은 대리석, 두 번째 색 부분은 브러시드 골드입니다."
 
 #: Cladding.cpp
+msgctxt "Cladding,Blush"
+msgid "Blush"
+msgstr "핑크"
+
+#: Cladding.cpp
+msgctxt "Cladding,BlushInfo"
+msgid "Quilted pink leather, with white marble on the second colour's parts."
+msgstr "누빔 처리한 분홍색 가죽, 두 번째 색 부분은 흰 대리석입니다."
+
+#: Cladding.cpp
 msgctxt "Cladding,Brick"
 msgid "Brick"
 msgstr "벽돌"
@@ -29,6 +39,16 @@ msgstr "벽돌"
 msgctxt "Cladding,BrickInfo"
 msgid "Red brick, with grey concrete on the second colour's parts."
 msgstr "붉은 벽돌, 두 번째 색 부분은 회색 콘크리트입니다."
+
+#: Cladding.cpp
+msgctxt "Cladding,Camo"
+msgid "Camo"
+msgstr "위장"
+
+#: Cladding.cpp
+msgctxt "Cladding,CamoInfo"
+msgid "Green, tan and black camouflage, with flat black on the second colour's parts."
+msgstr "녹색, 황갈색, 검은색 위장 무늬, 두 번째 색 부분은 무광 검정입니다."
 
 #: Cladding.cpp
 msgctxt "Cladding,Carbon"
@@ -61,6 +81,36 @@ msgid "Weathered corrugated steel, with bare rust on the second colour's parts."
 msgstr "풍화된 골강판, 두 번째 색 부분은 녹슨 금속입니다."
 
 #: Cladding.cpp
+msgctxt "Cladding,Hazard"
+msgid "Hazard"
+msgstr "위험"
+
+#: Cladding.cpp
+msgctxt "Cladding,HazardInfo"
+msgid "Yellow metal plates, with black and yellow stripes on the second colour's parts."
+msgstr "노란색 금속판, 두 번째 색 부분은 검은색과 노란색 줄무늬입니다."
+
+#: Cladding.cpp
+msgctxt "Cladding,Leather"
+msgid "Leather"
+msgstr "가죽"
+
+#: Cladding.cpp
+msgctxt "Cladding,LeatherInfo"
+msgid "Worn tan leather, with dark steel on the second colour's parts."
+msgstr "낡은 황갈색 가죽, 두 번째 색 부분은 어두운 강철입니다."
+
+#: Cladding.cpp
+msgctxt "Cladding,MossyStone"
+msgid "Mossy Stone"
+msgstr "이끼 낀 돌"
+
+#: Cladding.cpp
+msgctxt "Cladding,MossyStoneInfo"
+msgid "Cobbles with moss in the gaps, with dark concrete on the second colour's parts."
+msgstr "틈에 이끼가 낀 자갈돌, 두 번째 색 부분은 어두운 콘크리트입니다."
+
+#: Cladding.cpp
 msgctxt "Cladding,Oak"
 msgid "Oak"
 msgstr "참나무"
@@ -69,6 +119,16 @@ msgstr "참나무"
 msgctxt "Cladding,OakInfo"
 msgid "Pale oak boards, with smoked oak on the second colour's parts."
 msgstr "밝은 참나무 판자, 두 번째 색 부분은 훈증 참나무입니다."
+
+#: Cladding.cpp
+msgctxt "Cladding,Patina"
+msgid "Patina"
+msgstr "파티나"
+
+#: Cladding.cpp
+msgctxt "Cladding,PatinaInfo"
+msgid "Green aged copper, with bare copper on the second colour's parts."
+msgstr "녹색으로 변한 구리, 두 번째 색 부분은 맨 구리입니다."
 
 #: Cladding.cpp
 msgctxt "Cladding,Riveted"
@@ -81,9 +141,29 @@ msgid "Riveted metal plates, with dark steel on the second colour's parts."
 msgstr "리벳을 박은 금속판, 두 번째 색 부분은 어두운 강철입니다."
 
 #: Cladding.cpp
+msgctxt "Cladding,Sandstone"
+msgid "Sandstone"
+msgstr "사암"
+
+#: Cladding.cpp
+msgctxt "Cladding,SandstoneInfo"
+msgid "Pale sandstone blocks, with dark bronze on the second colour's parts."
+msgstr "밝은 사암 블록, 두 번째 색 부분은 어두운 청동입니다."
+
+#: Cladding.cpp
 msgctxt "Cladding,Schematic"
 msgid "Cladding"
 msgstr "Cladding"
+
+#: Cladding.cpp
+msgctxt "Cladding,Stealth"
+msgid "Stealth"
+msgstr "스텔스"
+
+#: Cladding.cpp
+msgctxt "Cladding,StealthInfo"
+msgid "Dark angled facets, with flat black on the second colour's parts."
+msgstr "각진 어두운 면, 두 번째 색 부분은 무광 검정입니다."
 
 #: Cladding.cpp
 msgctxt "Cladding,Walnut"
@@ -102,8 +182,8 @@ msgstr "풍화"
 
 #: Cladding.cpp
 msgctxt "Cladding,WeatheredInfo"
-msgid "Chipped pale paint, with bare rust on the second colour's parts."
-msgstr "벗겨진 옅은 색 페인트, 두 번째 색 부분은 녹슨 금속입니다."
+msgid "Your own swatch colours, chipped down to rust."
+msgstr "직접 고른 색상의 페인트가 벗겨져 녹이 드러납니다."
 
 #: Cladding.cpp
 msgctxt "Cladding,WhiteMarble"
@@ -117,11 +197,11 @@ msgstr "광을 낸 흰 대리석, 두 번째 색 부분은 브러시드 골드�
 
 #: Cladding.cpp
 msgctxt "Cladding,WornOrange"
-msgid "Worn Orange"
-msgstr "낡은 주황"
+msgid "Worn Paint"
+msgstr "낡은 페인트"
 
 #: Cladding.cpp
 msgctxt "Cladding,WornOrangeInfo"
-msgid "Chipped orange paint, with dark steel on the second colour's parts."
-msgstr "벗겨진 주황색 페인트, 두 번째 색 부분은 어두운 강철입니다."
+msgid "Your own swatch colours, chipped down to bare steel."
+msgstr "직접 고른 색상의 페인트가 벗겨져 강철이 드러납니다."
 

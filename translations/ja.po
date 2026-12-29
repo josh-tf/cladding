@@ -21,6 +21,16 @@ msgid "Polished black marble, with brushed gold on the second colour's parts."
 msgstr "磨いた黒大理石。2色目の部分はヘアライン仕上げの金。"
 
 #: Cladding.cpp
+msgctxt "Cladding,Blush"
+msgid "Blush"
+msgstr "ピンク"
+
+#: Cladding.cpp
+msgctxt "Cladding,BlushInfo"
+msgid "Quilted pink leather, with white marble on the second colour's parts."
+msgstr "キルティングのピンクの革。2色目の部分は白大理石。"
+
+#: Cladding.cpp
 msgctxt "Cladding,Brick"
 msgid "Brick"
 msgstr "レンガ"
@@ -29,6 +39,16 @@ msgstr "レンガ"
 msgctxt "Cladding,BrickInfo"
 msgid "Red brick, with grey concrete on the second colour's parts."
 msgstr "赤レンガ。2色目の部分は灰色のコンクリート。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Camo"
+msgid "Camo"
+msgstr "迷彩"
+
+#: Cladding.cpp
+msgctxt "Cladding,CamoInfo"
+msgid "Green, tan and black camouflage, with flat black on the second colour's parts."
+msgstr "緑、黄褐色、黒の迷彩柄。2色目の部分はつや消しの黒。"
 
 #: Cladding.cpp
 msgctxt "Cladding,Carbon"
@@ -61,6 +81,36 @@ msgid "Weathered corrugated steel, with bare rust on the second colour's parts."
 msgstr "風化した鋼の波板。2色目の部分はむき出しの錆。"
 
 #: Cladding.cpp
+msgctxt "Cladding,Hazard"
+msgid "Hazard"
+msgstr "警告"
+
+#: Cladding.cpp
+msgctxt "Cladding,HazardInfo"
+msgid "Yellow metal plates, with black and yellow stripes on the second colour's parts."
+msgstr "黄色い金属板。2色目の部分は黒と黄色の縞模様。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Leather"
+msgid "Leather"
+msgstr "レザー"
+
+#: Cladding.cpp
+msgctxt "Cladding,LeatherInfo"
+msgid "Worn tan leather, with dark steel on the second colour's parts."
+msgstr "使い込まれた黄褐色の革。2色目の部分は濃い色の鋼。"
+
+#: Cladding.cpp
+msgctxt "Cladding,MossyStone"
+msgid "Mossy Stone"
+msgstr "苔むした石"
+
+#: Cladding.cpp
+msgctxt "Cladding,MossyStoneInfo"
+msgid "Cobbles with moss in the gaps, with dark concrete on the second colour's parts."
+msgstr "目地に苔が生えた石畳。2色目の部分は暗い色のコンクリート。"
+
+#: Cladding.cpp
 msgctxt "Cladding,Oak"
 msgid "Oak"
 msgstr "オーク"
@@ -69,6 +119,16 @@ msgstr "オーク"
 msgctxt "Cladding,OakInfo"
 msgid "Pale oak boards, with smoked oak on the second colour's parts."
 msgstr "明るいオークの板張り。2色目の部分はスモークオーク。"
+
+#: Cladding.cpp
+msgctxt "Cladding,Patina"
+msgid "Patina"
+msgstr "緑青"
+
+#: Cladding.cpp
+msgctxt "Cladding,PatinaInfo"
+msgid "Green aged copper, with bare copper on the second colour's parts."
+msgstr "緑色に古びた銅。2色目の部分はむき出しの銅。"
 
 #: Cladding.cpp
 msgctxt "Cladding,Riveted"
@@ -81,9 +141,29 @@ msgid "Riveted metal plates, with dark steel on the second colour's parts."
 msgstr "リベット打ちの金属板。2色目の部分は濃い色の鋼。"
 
 #: Cladding.cpp
+msgctxt "Cladding,Sandstone"
+msgid "Sandstone"
+msgstr "砂岩"
+
+#: Cladding.cpp
+msgctxt "Cladding,SandstoneInfo"
+msgid "Pale sandstone blocks, with dark bronze on the second colour's parts."
+msgstr "淡い色の砂岩ブロック。2色目の部分は暗い色のブロンズ。"
+
+#: Cladding.cpp
 msgctxt "Cladding,Schematic"
 msgid "Cladding"
 msgstr "Cladding"
+
+#: Cladding.cpp
+msgctxt "Cladding,Stealth"
+msgid "Stealth"
+msgstr "ステルス"
+
+#: Cladding.cpp
+msgctxt "Cladding,StealthInfo"
+msgid "Dark angled facets, with flat black on the second colour's parts."
+msgstr "角度のついた暗い面。2色目の部分はつや消しの黒。"
 
 #: Cladding.cpp
 msgctxt "Cladding,Walnut"
@@ -102,8 +182,8 @@ msgstr "風化"
 
 #: Cladding.cpp
 msgctxt "Cladding,WeatheredInfo"
-msgid "Chipped pale paint, with bare rust on the second colour's parts."
-msgstr "剥げた淡い色の塗装。2色目の部分はむき出しの錆。"
+msgid "Your own swatch colours, chipped down to rust."
+msgstr "自分で選んだ色の塗装が剥げ、錆がのぞきます。"
 
 #: Cladding.cpp
 msgctxt "Cladding,WhiteMarble"
@@ -117,11 +197,11 @@ msgstr "磨いた白大理石。2色目の部分はヘアライン仕上げの�
 
 #: Cladding.cpp
 msgctxt "Cladding,WornOrange"
-msgid "Worn Orange"
-msgstr "剥げたオレンジ"
+msgid "Worn Paint"
+msgstr "剥げた塗装"
 
 #: Cladding.cpp
 msgctxt "Cladding,WornOrangeInfo"
-msgid "Chipped orange paint, with dark steel on the second colour's parts."
-msgstr "剥げたオレンジの塗装。2色目の部分は濃い色の鋼。"
+msgid "Your own swatch colours, chipped down to bare steel."
+msgstr "自分で選んだ色の塗装が剥げ、地の鋼がのぞきます。"
 

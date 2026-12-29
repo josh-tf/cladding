@@ -2,12 +2,16 @@
 #include "Cladding.h"
 #include "AbstractInstanceManager.h"
 #include "Buildables/FGBuildable.h"
+#include "Buildables/FGBuildableConveyorBelt.h"
+#include "Buildables/FGBuildableConveyorLift.h"
+#include "Buildables/FGBuildablePipeline.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "FGBlueprintFunctionLibrary.h"
 #include "FGBuildableSubsystem.h"
 #include "FGColoredInstanceMeshProxy.h"
+#include "FGGameState.h"
 #include "FGLightweightBuildableSubsystem.h"
 #include "FGRecipeManager.h"
 #include "FGSchematicManager.h"
@@ -29,7 +33,8 @@ namespace Cladding
 {
 /** The names in assets/finishes.json: for each, scripts/make-assets.py makes a skin, a recipe and a material. In saves: never rename one. */
 const TCHAR *const Finishes[] = {TEXT("Oak"), TEXT("Walnut"), TEXT("Carbon"), TEXT("Concrete"), TEXT("Brick"), TEXT("WhiteMarble"),
-                                 TEXT("BlackMarble"), TEXT("Weathered"), TEXT("WornOrange"), TEXT("Riveted"), TEXT("Corrugated")};
+                                 TEXT("BlackMarble"), TEXT("Weathered"), TEXT("WornOrange"), TEXT("Riveted"), TEXT("Corrugated"), TEXT("Patina"),
+                                 TEXT("Sandstone"), TEXT("MossyStone"), TEXT("Leather"), TEXT("Camo"), TEXT("Hazard"), TEXT("Stealth"), TEXT("Blush")};
 
 UClass *Class(const TCHAR *Kind, const FString &Finish) { return LoadClass<UObject>(nullptr, *FString::Printf(TEXT("/Cladding/%s_%s.%s_%s_C"), Kind, *Finish, Kind, *Finish)); }
 UClass *Skin(const FString &Finish) { return Class(TEXT("SkinDesc"), Finish); }
@@ -38,7 +43,7 @@ UClass *Skin(const FString &Finish) { return Class(TEXT("SkinDesc"), Finish); }
 struct FFinish
 {
     UClass *Skin = nullptr;
-    UMaterialInterface *Atlas = nullptr, *Baked = nullptr;
+    UMaterialInterface *Atlas = nullptr, *Baked = nullptr, *Belt = nullptr, *Pipe = nullptr;
 };
 TArray<FFinish> Loaded;
 /** Every material of ours that a building can show, those made in Covered too. */
@@ -68,7 +73,7 @@ UTexture *Picture(const UMaterialInterface *Stock, const FName Name)
 }
 
 /** What a part shows in this finish in place of the game's material, or null if it is not one that takes paint: decals, glass, screens, lights,
- *  the animated insides of a machine and the flat picture that stands in for one far away keep theirs. */
+ *  the animated insides of a machine and the flat picture that stands in for a machine far away keep theirs. */
 UMaterialInterface *Covered(const UMaterialInterface *Stock, int32 Finish)
 {
     const UMaterial *Master = Stock ? Stock->GetMaterial() : nullptr;
@@ -80,10 +85,14 @@ UMaterialInterface *Covered(const UMaterialInterface *Stock, int32 Finish)
     const FName Kind = Master->GetFName();
     if (MakeArrayView(Atlases).Contains(Kind))
         return Loaded[Finish].Atlas;
+    // Bent along their spline by the material itself, so theirs is a copy of the game's with the finish laid on. Hyperpipes has a copy of its own.
+    const bool bBelt = Kind == TEXT("MM_ConveyorBelt"), bPipe = Kind == TEXT("MMU_Pipeline") || Kind == TEXT("M_Hyperpipe");
     const FString Path = Stock->GetPathName();
-    if (!MakeArrayView(Bakeds).Contains(Kind) || Path.Contains(TEXT("/Props/"))) // the ornaments in the HUB
+    // The plain box that stands in for a belt or a lift far away, with a picture of its own.
+    const bool bFarBelt = Kind == TEXT("MM_Conveyor_LOD"), bFarLift = Kind == TEXT("MM_MeshImposter_Master") && Path.Contains(TEXT("/ConveyorLift"));
+    if ((!bBelt && !bPipe && !bFarBelt && !bFarLift && !MakeArrayView(Bakeds).Contains(Kind)) || Path.Contains(TEXT("/Props/"))) // the ornaments in the HUB
         return nullptr;
-    if (!Path.StartsWith(TEXT("/Game/")) && Stock->GetName().Contains(TEXT("Light"))) // Hyperstorage's and others' lamps, whose colour says something
+    if (!Path.StartsWith(TEXT("/Game/")) && (Stock->GetName().Contains(TEXT("Light")) || Stock->GetName().StartsWith(TEXT("MI_HyperbeltMk")) || Stock->GetName().StartsWith(TEXT("MI_HyperliftMk")))) // Hyperstorage's and others' lamps, whose colour says something
         return nullptr;
     // One for each material and finish, kept for good: buildings that share a material have to share ours to be drawn together.
     static TMap<TPair<FName, int32>, UMaterialInstanceDynamic *> Made;
@@ -91,9 +100,25 @@ UMaterialInterface *Covered(const UMaterialInterface *Stock, int32 Finish)
     if (Mine)
         return Mine;
     // The instance manager tells materials apart by name alone.
-    Mine = UMaterialInstanceDynamic::Create(Loaded[Finish].Baked, GetTransientPackage(), MakeUniqueObjectName(GetTransientPackage(), UMaterialInstanceDynamic::StaticClass(), *FString::Printf(TEXT("%s_on_%s"), Finishes[Finish], *Stock->GetName())));
+    Mine = UMaterialInstanceDynamic::Create(bBelt ? Loaded[Finish].Belt : bPipe ? Loaded[Finish].Pipe : Loaded[Finish].Baked, GetTransientPackage(), MakeUniqueObjectName(GetTransientPackage(), UMaterialInstanceDynamic::StaticClass(), *FString::Printf(TEXT("%s_on_%s"), Finishes[Finish], *Stock->GetName())));
     Mine->AddToRoot();
     Ours.Add(Mine);
+    if (bBelt || bPipe) // where the spline is in each instance, how fast the belt runs, the pictures and the lights
+    {
+        Mine->K2_CopyMaterialInstanceParameters(const_cast<UMaterialInterface *>(Stock));
+        if (bBelt && !Switch(Stock, TEXT("bUseEmissivePulse"))) // a switch cannot be changed here, so ours pulses between 1 and 1
+            for (const TCHAR *End : {TEXT("EmissivePulseMin"), TEXT("EmissivePulseMax")})
+                Mine->SetScalarParameterValue(End, 1);
+        return Mine;
+    }
+    if (bFarBelt || bFarLift)
+    {
+        for (const auto &[Name, Theirs] : {MakeTuple(TEXT("StockBC"), bFarBelt ? TEXT("Albedo") : TEXT("BC")), MakeTuple(TEXT("StockN"), TEXT("Normal"))})
+            if (UTexture *Found = nullptr; Stock->GetTextureParameterValue(FName(Theirs), Found) && Found)
+                Mine->SetTextureParameterValue(Name, Found);
+        Mine->SetScalarParameterValue(TEXT("Whole"), bFarBelt ? 2 : 1);
+        return Mine;
+    }
     const bool bStencil = Kind == Stencil;
     const TCHAR *const Pictures[][2] = {{TEXT("StockBC"), TEXT("Albedo")}, {TEXT("StockN"), TEXT("Normal")},
                                         {TEXT("StockM"), bStencil ? TEXT("Masks") : TEXT("ReflectionMap")}, {TEXT("StockA"), bStencil ? TEXT("MaskAO") : TEXT("AOMasks")}};
@@ -112,6 +137,12 @@ TArray<FInstanceData> Parts(const UClass *Kind)
 {
     const UAbstractInstanceDataObject *Data = Kind->GetDefaultObject<AFGBuildable>()->GetLightweightInstanceData();
     return Data ? Data->GetInstanceData() : TArray<FInstanceData>();
+}
+
+/** Those of one building: a lift is put together from as many as it is high. */
+TArray<FInstanceData> Parts(const UClass *Kind, const AFGBuildable *Building)
+{
+    return Building && Building->IsA<AFGBuildableConveyorLift>() ? IAbstractInstanceInterface::Execute_GetActorLightweightInstanceData(Building) : Parts(Kind);
 }
 
 /** The part's own materials with this finish over them, or as they are for INDEX_NONE. */
@@ -156,7 +187,12 @@ UClass *SkinsFor(UClass *Kind)
     TArray<UMeshComponent *> Meshes;
     UFGBlueprintFunctionLibrary::GetAllMeshComponentsInClass(Kind, Meshes);
     const TArray<FInstanceData> Instances = Parts(Kind);
-    bool bAny = false;
+    // Belts and pipes draw themselves with what their skin has under these names, as for FICSMAS. Lifts have no such thing: the painter does them.
+    const AFGBuildable *About = Kind->GetDefaultObject<AFGBuildable>();
+    const auto *Belt = Cast<AFGBuildableConveyorBelt>(About);
+    const auto *Pipe = Cast<AFGBuildablePipeline>(About);
+    const UStaticMesh *Bent = Belt ? Belt->GetSplineMesh() : Pipe ? Pipe->GetSplineMesh() : nullptr;
+    bool bAny = About->IsA<AFGBuildableConveyorLift>();
     for (int32 Finish = 0; Finish < Loaded.Num(); ++Finish)
     {
         if (!Loaded[Finish].Skin)
@@ -174,6 +210,19 @@ UClass *SkinsFor(UClass *Kind)
             Changes.ComponentName = *Mesh->GetName().Replace(TEXT("_GEN_VARIABLE"), TEXT("")); // as the game finds them on a building
             Group.mComponentData.Add(Changes);
         }
+        // The game goes by the order of these and not by their slot, so all are listed, those that stay as they are too.
+        FFactorySkinComponentData Along;
+        Along.ComponentName = Belt ? TEXT("InstancedSplineComponent") : TEXT("InstancedSplineMeshComponent");
+        bool bCovers = false;
+        for (int32 Slot = 0; Bent && Slot < Bent->GetStaticMaterials().Num(); ++Slot)
+        {
+            UMaterialInterface *Stock = Slot == 0 && Pipe && Pipe->mSplineMeshMaterial ? Pipe->mSplineMeshMaterial.Get() : Bent->GetMaterial(Slot);
+            UMaterialInterface *Cover = Covered(Stock, Finish);
+            bCovers |= Cover != nullptr;
+            Along.IndexToMaterialData.Add(FIndexToMaterialData(Slot, Cover ? Cover : Stock ? Stock : UMaterial::GetDefaultMaterial(MD_Surface)));
+        }
+        if (bCovers)
+            Group.mComponentData.Add(Along);
         bAny |= Group.mComponentData.Num() > 0 ||
                 Instances.ContainsByPredicate([Finish](const FInstanceData &Part) { return Materials(Part, Finish) != Part.OverridenMaterials; });
     }
@@ -214,20 +263,57 @@ void Hook()
         const UClass *Worn = Building->GetFactorySkinClass_Native();
         if (!Worn || !Worn->IsChildOf<UCladdingSkins>())
             return;
-        TSet<TPair<FName, int32>> Skinned;
+        TSet<TPair<FName, int32>> Skinned, Next;
         for (const auto &[Each, Group] : Worn->GetDefaultObject<UCladdingSkins>()->mSkinToComponentGroupData)
             for (const FFactorySkinComponentData &Part : Group.mComponentData)
                 for (const FIndexToMaterialData &Slot : Part.IndexToMaterialData)
+                {
                     Skinned.Add({Part.ComponentName, Slot.Index});
+                    if (Each == Skin)
+                        Next.Add({Part.ComponentName, Slot.Index});
+                }
         TArray<TTuple<UMeshComponent *, int32, UMaterialInterface *>> Others;
         for (UMeshComponent *Mesh : TInlineComponentArray<UMeshComponent *>(Building))
             for (int32 Slot = 0; !Mesh->IsA<UFGColoredInstanceMeshProxy>() && Slot < Mesh->GetNumMaterials(); ++Slot)
                 if (!Skinned.Contains({Mesh->GetFName(), Slot}))
                     Others.Emplace(Mesh, Slot, Mesh->GetMaterial(Slot));
+        // Hyperpipes gives its fittings a look of their own once they stand, where the game knows only its own: kept while a finish hides it.
+        // ponytail: a mod that goes back to the game's look by itself gets the one it dropped after a reset, and one made at run time is not kept.
+        static TMap<TWeakObjectPtr<UMeshComponent>, TMap<int32, TWeakObjectPtr<UMaterialInterface>>> Hidden;
+        const TInlineComponentArray<UMeshComponent *> Meshes(Building);
+        for (UMeshComponent *Mesh : Meshes)
+            for (int32 Slot = 0; Slot < Mesh->GetNumMaterials(); ++Slot)
+                if (UMaterialInterface *Shown = Mesh->GetMaterial(Slot); Shown && Skinned.Contains({Mesh->GetFName(), Slot}) && !Ours.Contains(Shown))
+                    if (const FString Path = Shown->GetPathName(); !Path.StartsWith(TEXT("/Game/")) && !Path.StartsWith(TEXT("/Engine/")))
+                        Hidden.FindOrAdd(Mesh).Add(Slot, Shown);
         Scope(Building, Skin);
         for (const auto &[Mesh, Slot, Material] : Others)
             if (Mesh->GetMaterial(Slot) != Material)
                 Mesh->SetMaterial(Slot, Material);
+        for (UMeshComponent *Mesh : Meshes)
+        {
+            const auto *Kept = Hidden.Find(Mesh);
+            for (int32 Slot = 0; Kept && Slot < Mesh->GetNumMaterials(); ++Slot)
+            {
+                const TWeakObjectPtr<UMaterialInterface> *Own = Kept->Find(Slot);
+                if (!Own || !Own->IsValid() || Next.Contains({Mesh->GetFName(), Slot}) || Mesh->GetMaterial(Slot) == Own->Get())
+                    continue;
+                auto *Proxy = Cast<UFGColoredInstanceMeshProxy>(Mesh);
+                const bool bInstanced = Proxy && Proxy->mInstanceHandle.IsInstanced(); // drawn with those of the same material: it has to change groups
+                if (bInstanced)
+                    Proxy->SetInstanced(false);
+                Mesh->SetMaterial(Slot, Own->Get());
+                if (bInstanced)
+                {
+                    Proxy->mInstanceManager = nullptr;
+                    Proxy->SetInstanced(true);
+                    Proxy->SetCustomizationData(Building->GetCustomizationData_Native()); // a new instance starts without the swatch's colours
+                }
+            }
+        }
+        for (auto It = Hidden.CreateIterator(); It; ++It)
+            if (!It.Key().IsValid())
+                It.RemoveCurrent();
     });
     // Putting the build gun away ends every preview, but only the colours: the skin stays on unless the building says it has to be looked at.
     const auto Clear = [](auto &, AFGBuildableSubsystem *Buildings) {
@@ -239,6 +325,18 @@ void Hook()
                 Building->GetCustomizationData_Native().NeedsSkinUpdate = true;
     };
     SUBSCRIBE_METHOD(AFGBuildableSubsystem::ClearAllCustomizationPreviews, Clear);
+    // A finish that is tried on comes without a swatch, and Weathered and Worn Paint wear the building's own.
+    SUBSCRIBE_METHOD(AFGBuildableSubsystem::ApplyCustomizationPreview, [](auto &Scope, AFGBuildableSubsystem *Buildings, IFGColorInterface *On, const FFactoryCustomizationData &Tried) {
+        auto *Building = Cast<AFGBuildable>(Cast<UObject>(On));
+        if (!Building || Tried.SwatchDesc || FinishOf(Tried.SkinDesc) == INDEX_NONE)
+            return;
+        FFactoryCustomizationData Both = Building->GetCustomizationData_Native();
+        Both.InlineCombine(Tried);
+        Both.NeedsSkinUpdate = true;
+        Both.Data.Reset();
+        Both.Initialize(Buildings->GetWorld()->GetGameState<AFGGameState>());
+        Scope(Buildings, On, Both);
+    });
 #endif
 }
 
@@ -250,6 +348,31 @@ void Dress(AActor *Actor)
     if (UClass *Worn = SkinsFor(Actor->GetClass()))
         for (UObject *Each : {static_cast<UObject *>(Actor), Actor->GetClass()->GetDefaultObject()})
             Skins->SetObjectPropertyValue_InContainer(Each, Worn);
+}
+
+/** Puts a skin under our own heading. */
+void Group(UClass *Worn)
+{
+    static const auto *Groups = FindFProperty<FArrayProperty>(UFGItemDescriptor::StaticClass(), TEXT("mSubCategories"));
+    if (!Groups || !Worn)
+        return;
+    Worn->AddToRoot(); // loaded again, the game's own would be back under FICSMAS
+    *Groups->ContainerPtrToValuePtr<TArray<TSubclassOf<UFGCategory>>>(Worn->GetDefaultObject()) = {UCladdingGroup::StaticClass()};
+}
+
+/** The game's own picture for the Skins tab is the S for south from its compass. */
+void Tab()
+{
+    static const auto *Icon = FindFProperty<FStructProperty>(UFGCategory::StaticClass(), TEXT("mCategoryIcon"));
+    UClass *Skins = LoadClass<UFGCategory>(nullptr, TEXT("/Game/FactoryGame/Buildable/-Shared/Customization/CC_Skin.CC_Skin_C"));
+    auto *Chips = LoadObject<UTexture2D>(nullptr, TEXT("/Cladding/T_SkinsTab.T_SkinsTab"));
+    if (!Icon || !Skins || !Chips)
+        return;
+    Skins->AddToRoot();
+    Chips->AddToRoot();
+    auto *Brush = Icon->ContainerPtrToValuePtr<FSlateBrush>(Skins->GetDefaultObject());
+    Brush->SetResourceObject(Chips);
+    Brush->ImageSize = FVector2f(64, 64); // as the other tabs'
 }
 
 /** What the Customizer shows. Set here rather than in the generated assets, so that scripts/localize.py finds the text. */
@@ -267,10 +390,18 @@ void Label(const FString &Finish, UClass *Worn, UClass *Recipe)
         {TEXT("Brick"), NSLOCTEXT("Cladding", "Brick", "Brick"), NSLOCTEXT("Cladding", "BrickInfo", "Red brick, with grey concrete on the second colour's parts.")},
         {TEXT("WhiteMarble"), NSLOCTEXT("Cladding", "WhiteMarble", "White Marble"), NSLOCTEXT("Cladding", "WhiteMarbleInfo", "Polished white marble, with brushed gold on the second colour's parts.")},
         {TEXT("BlackMarble"), NSLOCTEXT("Cladding", "BlackMarble", "Black Marble"), NSLOCTEXT("Cladding", "BlackMarbleInfo", "Polished black marble, with brushed gold on the second colour's parts.")},
-        {TEXT("Weathered"), NSLOCTEXT("Cladding", "Weathered", "Weathered"), NSLOCTEXT("Cladding", "WeatheredInfo", "Chipped pale paint, with bare rust on the second colour's parts.")},
-        {TEXT("WornOrange"), NSLOCTEXT("Cladding", "WornOrange", "Worn Orange"), NSLOCTEXT("Cladding", "WornOrangeInfo", "Chipped orange paint, with dark steel on the second colour's parts.")},
+        {TEXT("Weathered"), NSLOCTEXT("Cladding", "Weathered", "Weathered"), NSLOCTEXT("Cladding", "WeatheredInfo", "Your own swatch colours, chipped down to rust.")},
+        {TEXT("WornOrange"), NSLOCTEXT("Cladding", "WornOrange", "Worn Paint"), NSLOCTEXT("Cladding", "WornOrangeInfo", "Your own swatch colours, chipped down to bare steel.")},
         {TEXT("Riveted"), NSLOCTEXT("Cladding", "Riveted", "Riveted"), NSLOCTEXT("Cladding", "RivetedInfo", "Riveted metal plates, with dark steel on the second colour's parts.")},
         {TEXT("Corrugated"), NSLOCTEXT("Cladding", "Corrugated", "Corrugated"), NSLOCTEXT("Cladding", "CorrugatedInfo", "Weathered corrugated steel, with bare rust on the second colour's parts.")},
+        {TEXT("Patina"), NSLOCTEXT("Cladding", "Patina", "Patina"), NSLOCTEXT("Cladding", "PatinaInfo", "Green aged copper, with bare copper on the second colour's parts.")},
+        {TEXT("Sandstone"), NSLOCTEXT("Cladding", "Sandstone", "Sandstone"), NSLOCTEXT("Cladding", "SandstoneInfo", "Pale sandstone blocks, with dark bronze on the second colour's parts.")},
+        {TEXT("MossyStone"), NSLOCTEXT("Cladding", "MossyStone", "Mossy Stone"), NSLOCTEXT("Cladding", "MossyStoneInfo", "Cobbles with moss in the gaps, with dark concrete on the second colour's parts.")},
+        {TEXT("Leather"), NSLOCTEXT("Cladding", "Leather", "Leather"), NSLOCTEXT("Cladding", "LeatherInfo", "Worn tan leather, with dark steel on the second colour's parts.")},
+        {TEXT("Camo"), NSLOCTEXT("Cladding", "Camo", "Camo"), NSLOCTEXT("Cladding", "CamoInfo", "Green, tan and black camouflage, with flat black on the second colour's parts.")},
+        {TEXT("Hazard"), NSLOCTEXT("Cladding", "Hazard", "Hazard"), NSLOCTEXT("Cladding", "HazardInfo", "Yellow metal plates, with black and yellow stripes on the second colour's parts.")},
+        {TEXT("Stealth"), NSLOCTEXT("Cladding", "Stealth", "Stealth"), NSLOCTEXT("Cladding", "StealthInfo", "Dark angled facets, with flat black on the second colour's parts.")},
+        {TEXT("Blush"), NSLOCTEXT("Cladding", "Blush", "Blush"), NSLOCTEXT("Cladding", "BlushInfo", "Quilted pink leather, with white marble on the second colour's parts.")},
     };
     for (const auto &Each : Texts)
     {
@@ -294,24 +425,29 @@ void SetUp()
         FFinish &Made = Loaded.AddDefaulted_GetRef();
         Made.Atlas = Material(TEXT("MI_"));
         Made.Baked = Material(TEXT("MI_Baked_"));
-        if (!Worn || !Recipe || !Made.Atlas || !Made.Baked)
+        Made.Belt = Material(TEXT("MI_Belt_"));
+        Made.Pipe = Material(TEXT("MI_Pipe_"));
+        if (!Worn || !Recipe || !Made.Atlas || !Made.Baked || !Made.Belt || !Made.Pipe)
         {
             UE_LOG(LogCladding, Error, TEXT("%s did not load: nothing can be painted with it"), Finish);
             continue;
         }
         Made.Skin = Worn;
         // Only class defaults and our own lists point at these, and the garbage collector does not follow those.
-        for (UObject *Each : {static_cast<UObject *>(Worn), static_cast<UObject *>(Recipe), static_cast<UObject *>(Made.Atlas), static_cast<UObject *>(Made.Baked)})
+        for (UObject *Each : {static_cast<UObject *>(Worn), static_cast<UObject *>(Recipe), static_cast<UObject *>(Made.Atlas), static_cast<UObject *>(Made.Baked), static_cast<UObject *>(Made.Belt), static_cast<UObject *>(Made.Pipe)})
             Each->AddToRoot();
         Ours.Add(Made.Atlas);
         Recipes.Add(Recipe);
         Label(Finish, Worn, Recipe);
+        Group(Worn);
     }
     if (UClass *Remover = LoadClass<UFGRecipe>(nullptr, TEXT("/Game/FactoryGame/Buildable/-Shared/Customization/Skins/Recipe_SkinRemover.Recipe_SkinRemover_C")))
     {
         Remover->AddToRoot();
         Recipes.Add(Remover);
+        Group(LoadClass<UFGFactoryCustomizationDescriptor_Skin>(nullptr, TEXT("/Game/FactoryGame/Buildable/-Shared/Customization/Skins/SkinDesc_Remover.SkinDesc_Remover_C")));
     }
+    Tab();
     GetMutableDefault<UCladdingSchematic>()->Fill(Recipes);
     // A building of a C++ class does not copy what was changed in its class defaults, so each one is told as it is made: before
     // it begins play, when the game puts a saved skin back on.
@@ -330,7 +466,7 @@ bool UCladdingPainter::ShouldCreateSubsystem(UObject *Outer) const
     return World && World->IsGameWorld() && (CLADDING_SELFTEST || !IsRunningDedicatedServer()) && Super::ShouldCreateSubsystem(Outer);
 }
 
-void UCladdingPainter::Paint(const UClass *Kind, const TArray<FInstanceOwnerHandlePtr> &Handles, int32 Finish)
+void UCladdingPainter::Paint(const UClass *Kind, const TArray<FInstanceOwnerHandlePtr> &Handles, int32 Finish, const AFGBuildable *Building)
 {
     TArray<FInstanceData> Parts;
     for (int32 Index = 0; Index < Handles.Num(); ++Index)
@@ -345,7 +481,7 @@ void UCladdingPainter::Paint(const UClass *Kind, const TArray<FInstanceOwnerHand
             continue;
         }
         if (Parts.IsEmpty())
-            Parts = Cladding::Parts(Kind);
+            Parts = Cladding::Parts(Kind, Building);
         const auto Same = [Drawn](const FInstanceData &Part) { return Part.StaticMesh == Drawn->GetStaticMesh(); };
         const FInstanceData *Part = Parts.IsValidIndex(Index) && Same(Parts[Index]) ? &Parts[Index] : Parts.FindByPredicate(Same);
         TArray<TObjectPtr<UMaterialInterface>> Wanted = Part ? Cladding::Materials(*Part, Finish) : Drawn->OverrideMaterials;
@@ -414,7 +550,7 @@ void UCladdingPainter::Tick(float DeltaTime)
             if (!Busy())
                 return;
             AFGBuildable *Building = All[Next];
-            if (!IsValid(Building) || Building->GetIsLightweightTemporary() || !Building->GetLightweightInstanceData())
+            if (!IsValid(Building) || Building->GetIsLightweightTemporary() || (!Building->GetLightweightInstanceData() && !Building->IsA<AFGBuildableConveyorLift>()))
                 continue;
             const int32 Finish = Cladding::FinishOf(Building->GetCustomizationData_Native().SkinDesc);
             if (Finish == INDEX_NONE && !Painted.Contains(Building))
@@ -422,7 +558,7 @@ void UCladdingPainter::Tick(float DeltaTime)
             TArray<FInstanceOwnerHandlePtr> Handles; // the game hands out a read-only view of its own
             for (const FInstanceHandlePtr &Each : Building->GetLightweightInstanceHandles().HandleArray)
                 Handles.Add(StaticCastSharedPtr<FInstanceOwnershipHandle>(Each));
-            Paint(Building->GetClass(), Handles, Finish);
+            Paint(Building->GetClass(), Handles, Finish, Building);
             if (Finish != INDEX_NONE)
                 Painted.Add(Building);
         }
@@ -437,6 +573,11 @@ void UCladdingPainter::Tick(float DeltaTime)
 #if CLADDING_SELFTEST
 #include "SelfTest.inl"
 #endif
+
+UCladdingGroup::UCladdingGroup()
+{
+    mDisplayName = NSLOCTEXT("Cladding", "Schematic", "Cladding");
+}
 
 UCladdingSchematic::UCladdingSchematic()
 {

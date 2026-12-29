@@ -19,7 +19,10 @@ PICTURES = {"container": ("StorageContainerMk2_static", "Oak", 90), "tank": ("SM
             "round-tank": ("SM_IndustrialFluidContainer", "WhiteMarble", 0), "small-container": ("StorageContainerMk1_static", "Brick", 90)}
 # The cells of the game's paint atlas that keep their look, as in make-assets.py: colour, metal, roughness, glow.
 CELLS = {6: ((.533, .527, .533), 1, .325, 0), 1: ((.863, .847, .815), 0, .298, 0),
-         5: ((.76, .753, .753), 0, .42, 0), 8: ((1, .42, .02), 0, .5, 2), 2: ((.0168, .016, .0168), 0, .455, 0)}
+         5: ((.76, .753, .753), 0, .42, 0), 2: ((.0168, .016, .0168), 0, .455, 0),
+         # Cell 8: its three lights, and under them cream, dark and the black insides of openings.
+         8: ((1, .42, .02), 0, .5, 2), 9: ((1, .14, 0), 0, .5, 2), 10: ((0, 1, .4), 0, .5, 2),
+         11: ((.88, .815, .527), 0, .79, 0), 12: ((.022, .022, .022), 0, .6, 0), 13: ((.002, .002, .002), 0, .9, 0)}
 
 
 def plain(cell):
@@ -72,8 +75,11 @@ for picture, (building, finish, turn) in PICTURES.items():
     for face in mesh.faces:
         u, v = (sum(loop[uv].uv[i] for loop in face.loops) / len(face.loops) for i in (0, 1))
         face.material_index = min(int(u % 1 * 3), 2) + 3 * min(int((1 - v) % 1 * 3), 2)
+        if face.material_index == 8:
+            x, y = u * 3 % 1, (1 - v) * 3 % 1
+            face.material_index += (x >= .5) + (x >= .75) if y < .5 else 3 + (x >= .5) + (x >= .875)
     one.data.materials.clear()  # first, as it forgets which face has which
-    for cell in range(9):
+    for cell in range(14):
         one.data.materials.append(clad(*finishes[finish]["main" if cell in (0, 4) else "second"]) if cell in (0, 3, 4, 7) else plain(cell))
     mesh.to_mesh(one.data)
     one.rotation_mode = "XYZ"

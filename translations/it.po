@@ -21,6 +21,16 @@ msgid "Polished black marble, with brushed gold on the second colour's parts."
 msgstr "Marmo nero lucidato, con oro spazzolato sulle parti del secondo colore."
 
 #: Cladding.cpp
+msgctxt "Cladding,Blush"
+msgid "Blush"
+msgstr "Rosa"
+
+#: Cladding.cpp
+msgctxt "Cladding,BlushInfo"
+msgid "Quilted pink leather, with white marble on the second colour's parts."
+msgstr "Pelle rosa trapuntata, con marmo bianco sulle parti del secondo colore."
+
+#: Cladding.cpp
 msgctxt "Cladding,Brick"
 msgid "Brick"
 msgstr "Mattoni"
@@ -29,6 +39,16 @@ msgstr "Mattoni"
 msgctxt "Cladding,BrickInfo"
 msgid "Red brick, with grey concrete on the second colour's parts."
 msgstr "Mattoni rossi, con calcestruzzo grigio sulle parti del secondo colore."
+
+#: Cladding.cpp
+msgctxt "Cladding,Camo"
+msgid "Camo"
+msgstr "Mimetico"
+
+#: Cladding.cpp
+msgctxt "Cladding,CamoInfo"
+msgid "Green, tan and black camouflage, with flat black on the second colour's parts."
+msgstr "Mimetica verde, marrone chiaro e nera, con nero opaco sulle parti del secondo colore."
 
 #: Cladding.cpp
 msgctxt "Cladding,Carbon"
@@ -61,6 +81,36 @@ msgid "Weathered corrugated steel, with bare rust on the second colour's parts."
 msgstr "Lamiera ondulata invecchiata, con ruggine viva sulle parti del secondo colore."
 
 #: Cladding.cpp
+msgctxt "Cladding,Hazard"
+msgid "Hazard"
+msgstr "Pericolo"
+
+#: Cladding.cpp
+msgctxt "Cladding,HazardInfo"
+msgid "Yellow metal plates, with black and yellow stripes on the second colour's parts."
+msgstr "Piastre metalliche gialle, con strisce nere e gialle sulle parti del secondo colore."
+
+#: Cladding.cpp
+msgctxt "Cladding,Leather"
+msgid "Leather"
+msgstr "Pelle"
+
+#: Cladding.cpp
+msgctxt "Cladding,LeatherInfo"
+msgid "Worn tan leather, with dark steel on the second colour's parts."
+msgstr "Pelle marrone chiaro consumata, con acciaio scuro sulle parti del secondo colore."
+
+#: Cladding.cpp
+msgctxt "Cladding,MossyStone"
+msgid "Mossy Stone"
+msgstr "Pietra muschiosa"
+
+#: Cladding.cpp
+msgctxt "Cladding,MossyStoneInfo"
+msgid "Cobbles with moss in the gaps, with dark concrete on the second colour's parts."
+msgstr "Ciottoli con muschio nelle fughe, con calcestruzzo scuro sulle parti del secondo colore."
+
+#: Cladding.cpp
 msgctxt "Cladding,Oak"
 msgid "Oak"
 msgstr "Quercia"
@@ -69,6 +119,16 @@ msgstr "Quercia"
 msgctxt "Cladding,OakInfo"
 msgid "Pale oak boards, with smoked oak on the second colour's parts."
 msgstr "Assi di quercia chiara, con quercia affumicata sulle parti del secondo colore."
+
+#: Cladding.cpp
+msgctxt "Cladding,Patina"
+msgid "Patina"
+msgstr "Patina"
+
+#: Cladding.cpp
+msgctxt "Cladding,PatinaInfo"
+msgid "Green aged copper, with bare copper on the second colour's parts."
+msgstr "Rame invecchiato verde, con rame nudo sulle parti del secondo colore."
 
 #: Cladding.cpp
 msgctxt "Cladding,Riveted"
@@ -81,9 +141,29 @@ msgid "Riveted metal plates, with dark steel on the second colour's parts."
 msgstr "Piastre metalliche rivettate, con acciaio scuro sulle parti del secondo colore."
 
 #: Cladding.cpp
+msgctxt "Cladding,Sandstone"
+msgid "Sandstone"
+msgstr "Arenaria"
+
+#: Cladding.cpp
+msgctxt "Cladding,SandstoneInfo"
+msgid "Pale sandstone blocks, with dark bronze on the second colour's parts."
+msgstr "Blocchi di arenaria chiara, con bronzo scuro sulle parti del secondo colore."
+
+#: Cladding.cpp
 msgctxt "Cladding,Schematic"
 msgid "Cladding"
 msgstr "Cladding"
+
+#: Cladding.cpp
+msgctxt "Cladding,Stealth"
+msgid "Stealth"
+msgstr "Stealth"
+
+#: Cladding.cpp
+msgctxt "Cladding,StealthInfo"
+msgid "Dark angled facets, with flat black on the second colour's parts."
+msgstr "Sfaccettature scure angolate, con nero opaco sulle parti del secondo colore."
 
 #: Cladding.cpp
 msgctxt "Cladding,Walnut"
@@ -102,8 +182,8 @@ msgstr "Invecchiato"
 
 #: Cladding.cpp
 msgctxt "Cladding,WeatheredInfo"
-msgid "Chipped pale paint, with bare rust on the second colour's parts."
-msgstr "Vernice chiara scrostata, con ruggine viva sulle parti del secondo colore."
+msgid "Your own swatch colours, chipped down to rust."
+msgstr "I tuoi colori, scrostati fino alla ruggine."
 
 #: Cladding.cpp
 msgctxt "Cladding,WhiteMarble"
@@ -117,11 +197,11 @@ msgstr "Marmo bianco lucidato, con oro spazzolato sulle parti del secondo colore
 
 #: Cladding.cpp
 msgctxt "Cladding,WornOrange"
-msgid "Worn Orange"
-msgstr "Arancione usurato"
+msgid "Worn Paint"
+msgstr "Vernice usurata"
 
 #: Cladding.cpp
 msgctxt "Cladding,WornOrangeInfo"
-msgid "Chipped orange paint, with dark steel on the second colour's parts."
-msgstr "Vernice arancione scrostata, con acciaio scuro sulle parti del secondo colore."
+msgid "Your own swatch colours, chipped down to bare steel."
+msgstr "I tuoi colori, scrostati fino all'acciaio nudo."
 

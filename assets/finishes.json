@@ -6,8 +6,16 @@
   "Brick":       {"main": ["Brick", 2.4],       "second": ["Concrete", 3.0]},
   "WhiteMarble": {"main": ["WhiteMarble", 3.0], "second": ["Gold", 2.0]},
   "BlackMarble": {"main": ["BlackMarble", 3.0], "second": ["Gold", 2.0]},
-  "Weathered":   {"main": ["Weathered", 3.0],   "second": ["Rust", 2.0]},
-  "WornOrange":  {"main": ["WornOrange", 3.0],  "second": ["DarkSteel", 2.0]},
+  "Weathered":   {"main": ["Weathered", 3.0],   "second": ["Weathered", 2.4], "swatch": [[62, 122, 140], [236, 228, 208]]},
+  "WornOrange":  {"main": ["WornPaint", 3.0],   "second": ["WornPaint", 2.4], "swatch": [[250, 149, 73], [95, 102, 140]]},
   "Riveted":     {"main": ["Riveted", 3.0],     "second": ["DarkSteel", 2.0]},
-  "Corrugated":  {"main": ["Corrugated", 2.0],  "second": ["Rust", 2.0]}
+  "Corrugated":  {"main": ["Corrugated", 2.0],  "second": ["Rust", 2.0]},
+  "Patina":      {"main": ["Patina", 3.0],      "second": ["Copper", 2.0]},
+  "Sandstone":   {"main": ["Sandstone", 2.6],   "second": ["Bronze", 2.0]},
+  "MossyStone":  {"main": ["MossyStone", 3.0],  "second": ["DarkConcrete", 3.0]},
+  "Leather":     {"main": ["Leather", 2.0],     "second": ["DarkSteel", 2.0]},
+  "Camo":        {"main": ["Camo", 5.0],        "second": ["FlatBlack", 2.0]},
+  "Hazard":      {"main": ["SafetyYellow", 3.0], "second": ["Stripes", 3.4]},
+  "Stealth":     {"main": ["Stealth", 4.0],     "second": ["FlatBlack", 2.0]},
+  "Blush":       {"main": ["Blush", 4.0],       "second": ["WhiteMarble", 3.0]}
 }

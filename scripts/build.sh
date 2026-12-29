@@ -23,7 +23,7 @@ rm -rf "$dest/Content"
 mkdir -p "$dest/Content"
 "$engine/Engine/Binaries/Linux/UnrealEditor-Cmd" "$project" -run=pythonscript "-script=$root/scripts/make-assets.py" \
     -unattended -nosplash -nullrhi -DDC-ForceMemoryCache
-for asset in M_Cladding M_CladdingBaked $(python3 -c 'import json,sys; [print(k + n) for n in json.load(open(sys.argv[1])) for k in ("MI_", "MI_Baked_", "SkinDesc_", "Recipe_")]' "$root/assets/finishes.json"); do
+for asset in T_SkinsTab M_Cladding M_CladdingBaked M_CladdingBelt M_CladdingPipe $(python3 -c 'import json,sys; [print(k + n) for n in json.load(open(sys.argv[1])) for k in ("MI_", "MI_Baked_", "MI_Belt_", "MI_Pipe_", "SkinDesc_", "Recipe_")]' "$root/assets/finishes.json"); do
     [[ -f "$dest/Content/$asset.uasset" ]] || { echo "Missing generated asset: $asset" >&2; exit 1; }
 done
 python3 "$root/scripts/localize.py" --engine "$engine" --install "$dest"

@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "FGCustomizationRecipe.h"
+#include "FGCustomizerSubCategory.h"
 #include "FGFactoryColoringTypes.h"
 #include "FGSchematic.h"
 #include "Module/GameInstanceModule.h"
@@ -32,12 +33,21 @@ class CLADDING_API UCladdingPainter : public UTickableWorldSubsystem
     virtual TStatId GetStatId() const override { RETURN_QUICK_DECLARE_CYCLE_STAT(UCladdingPainter, STATGROUP_Tickables); }
 
   private:
-    void Paint(const UClass *Kind, const TArray<FInstanceOwnerHandlePtr> &Handles, int32 Finish);
+    void Paint(const UClass *Kind, const TArray<FInstanceOwnerHandlePtr> &Handles, int32 Finish, const AFGBuildable *Building = nullptr);
     /** What draws a piece, with a finish that it is right for: nearly every look ends here. */
     TSet<TPair<TObjectKey<UObject>, int32>> Right;
     TSet<TWeakObjectPtr<AActor>> Painted;
     TArray<TWeakObjectPtr<UClass>> Kinds;
     int32 NextKind = 0, Next = 0, Changed = 0, Listed = 0;
+};
+
+/** The heading over the finishes in the Customizer. The game's only one for skins says FICSMAS. */
+UCLASS()
+class CLADDING_API UCladdingGroup : public UFGCustomizerSubCategory
+{
+    GENERATED_BODY()
+  public:
+    UCladdingGroup();
 };
 
 /** The finishes and the game's own skin remover, which a save otherwise only has after FICSMAS. */
